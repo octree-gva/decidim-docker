@@ -98,6 +98,8 @@ RUN for attempt in 1 2 3; do \
   && rbenv global "$RUBY_VERSION" \
   && rbenv rehash \
   && echo "gem: --no-document" >> /etc/gemrc \
+  # UBI8 ships glibc 2.28; prebuilt x86_64 gems (nokogiri, pg) need GLIBC 2.29+, so build from source.
+  && if [ "${OS_MAJOR_VERSION}" = "8" ]; then bundle config set force_ruby_platform true; fi \
   && ~/.rbenv/shims/gem install bundler -v $BUNDLER_VERSION \
   && ~/.rbenv/shims/bundle config set build.charlock_holmes -- --with-cxxflags='#' --global \
   && npm install -g yarn \
