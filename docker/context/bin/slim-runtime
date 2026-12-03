@@ -3,7 +3,9 @@
 set -eu
 
 pkgs=$(mktemp)
-trap 'rm -f "$pkgs"' EXIT
+keep=$(mktemp)
+cands=$(mktemp)
+trap 'rm -f "$pkgs" "$keep" "$cands"' EXIT
 
 record() {
   if command -v dpkg >/dev/null 2>&1; then
@@ -48,24 +50,34 @@ postgresql-client
 libjemalloc2
 shared-mime-info
 EOF
-  purge_one() {
-    dpkg -s "$1" >/dev/null 2>&1 || return 0
-    dpkg --purge --force-depends "$1" || true
-  }
+  # Explicit build-only packages. Purged with dependency resolution, never --force-depends:
+  # a forced purge leaves dependents with dangling references (broken apt state).
+  # Ponytail ceiling: orphaned libraries may stay on disk; this favours a correct image over a minimal one.
   for pkg in build-essential gcc g++ make rustc cargo python3-pip python3-setuptools \
     vim git nodejs npm meson ninja-build pkg-config wget gnupg lsof ripgrep \
-    libgif7 giflib libcgif0; do
-    purge_one "$pkg"
+    libgif7 giflib libcgif0 libffi-dev libgdbm-dev libicu-dev libncurses-dev libpq-dev \
+    libreadline-dev libssl-dev libjpeg-dev libpng-dev libwebp-dev libtiff-dev libexif-dev \
+    libexpat1-dev libglib2.0-dev libxml2-dev libxslt1-dev libyaml-dev libsqlite3-dev \
+    libcurl4-openssl-dev zlib1g-dev; do
+    dpkg -s "$pkg" >/dev/null 2>&1 && echo "$pkg" >> "$cands" || true
   done
-  devs=$(dpkg-query -W -f='${Package}\n' | grep -E -- '-dev$' || true)
-  # Keep gcc-*-base: libstdc++6/libgcc-s1 depend on it at runtime. Purging it with
-  # --force-depends leaves a dangling libstdc++6 and breaks any later apt-get install.
-  heavy=$(dpkg-query -W -f='${Package}\n' | grep -E '^(gcc-|g\+\+-|cpp-|binutils|libllvm|libstd-rust|python3|nodejs|npm)' | grep -vE -- '-base$' || true)
-  for pkg in $devs $heavy; do
-    purge_one "$pkg"
-  done
+  dpkg-query -W -f='${Package}\n' | grep -E '^(gcc|g\+\+|cpp)-[0-9]+$|^(cargo|rustc)-[0-9.]+$|^binutils(-x86-64-linux-gnu)?$' >> "$cands" || true
+
+  # Packages the runtime needs: scanned libraries plus the fixed set below. Refuse to purge any of them.
+  sort -u "$pkgs" | sed '/^$/d' > "$keep"
+  printf '%s\n' ca-certificates curl tzdata cron postgresql-client libjemalloc2 shared-mime-info >> "$keep"
+  if [ -s "$cands" ]; then
+    removed=$(xargs -r apt-get -s purge < "$cands" | awk '/^Remv /{print $2}')
+    protected=$( { printf '%s\n' "$removed" | grep -Fxf "$keep"; printf '%s\n' "$removed" | grep -E -- '(-base|^systemd|^libc6|^libstdc\+\+6|^libgcc-s1)$'; } || true)
+    if [ -n "$protected" ]; then
+      echo "refusing to purge packages the runtime needs: $protected" >&2
+      exit 1
+    fi
+    xargs -r apt-get purge -y < "$cands"
+  fi
   apt-get clean
   rm -rf /var/lib/apt/lists/*
+  apt-get check
 elif command -v dnf >/dev/null 2>&1; then
   while read -r pkg; do
     [ -n "$pkg" ] || continue
@@ -87,6 +99,7 @@ EOF
   done
   dnf remove -y --noautoremove '*-devel' || true
   dnf clean all
+  dnf -q check
 fi
 
 rm -rf /usr/share/doc /usr/share/man /usr/share/info \

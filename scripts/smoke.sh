@@ -38,10 +38,14 @@ if echo "$packages" | grep -Eiq 'libgif|giflib|libcgif|libnsgif'; then
   fail "gif library package installed"
 fi
 
-echo "== apt/dpkg dependency consistency =="
+echo "== apt/dpkg/dnf dependency consistency =="
 if command -v apt-get >/dev/null 2>&1 && ! apt-get check >/dev/null 2>&1; then
   apt-get check 2>&1 | sed -n '1,15p'
   fail "apt-get check reported unmet dependencies (broken apt state)"
+fi
+if command -v dnf >/dev/null 2>&1 && ! dnf -q check >/dev/null 2>&1; then
+  dnf -q check 2>&1 | sed -n '1,15p'
+  fail "dnf check reported broken dependencies"
 fi
 
 echo "== libvips codecs (mozjpeg/libjpeg, libexif, libtiff, libpng/spng, libwebp) =="
