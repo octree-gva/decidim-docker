@@ -38,6 +38,12 @@ if echo "$packages" | grep -Eiq 'libgif|giflib|libcgif|libnsgif'; then
   fail "gif library package installed"
 fi
 
+echo "== apt/dpkg dependency consistency =="
+if command -v apt-get >/dev/null 2>&1 && ! apt-get check >/dev/null 2>&1; then
+  apt-get check 2>&1 | sed -n '1,15p'
+  fail "apt-get check reported unmet dependencies (broken apt state)"
+fi
+
 echo "== libvips codecs (mozjpeg/libjpeg, libexif, libtiff, libpng/spng, libwebp) =="
 CFG="$(vips --vips-config)"
 echo "$CFG" | grep -q "EXIF metadata support with libexif: true" || fail "libexif not enabled in vips"

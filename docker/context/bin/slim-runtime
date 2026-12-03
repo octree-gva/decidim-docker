@@ -58,7 +58,9 @@ EOF
     purge_one "$pkg"
   done
   devs=$(dpkg-query -W -f='${Package}\n' | grep -E -- '-dev$' || true)
-  heavy=$(dpkg-query -W -f='${Package}\n' | grep -E '^(gcc-|g\+\+-|cpp-|binutils|libllvm|libstd-rust|python3|nodejs|npm)' || true)
+  # Keep gcc-*-base: libstdc++6/libgcc-s1 depend on it at runtime. Purging it with
+  # --force-depends leaves a dangling libstdc++6 and breaks any later apt-get install.
+  heavy=$(dpkg-query -W -f='${Package}\n' | grep -E '^(gcc-|g\+\+-|cpp-|binutils|libllvm|libstd-rust|python3|nodejs|npm)' | grep -vE -- '-base$' || true)
   for pkg in $devs $heavy; do
     purge_one "$pkg"
   done
