@@ -121,9 +121,16 @@ ENV LD_PRELOAD="/usr/lib/libjemalloc.so.2" \
     DECIDIM_SPAM_DETECTION_BACKEND_USER=memory \
     RAILS_ENV=development \
     PATH="/home/decidim/bin:${PATH}" \
-    WORKDIR=/home/decidim
+    WORKDIR=/home/decidim \
+    LIBCLANG_PATH=/opt/libclang/usr/lib/llvm-18/lib \
+    LD_LIBRARY_PATH=/opt/libclang/usr/lib/x86_64-linux-gnu
 
 SHELL ["/bin/bash", "-o", "pipefail", "-l", "-c"]
+
+# Distro clang is LLVM 22. Source builds of commonmarker and selma lock bindgen
+# 0.69, which cannot read Ruby's rb_data_type_struct through that libclang.
+COPY context/bin/install-libclang /usr/local/bin/install-libclang
+RUN chmod +x /usr/local/bin/install-libclang && install-libclang
 
 RUN git clone --branch $DECIDIM_BRANCH --depth 1 https://github.com/decidim/decidim.git /home/generator
 WORKDIR /home/generator/decidim-generators

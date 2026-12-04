@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+# libclang 18 for gem native builds. UBI's clang package is LLVM 22, and
+# bindgen 0.69–0.71 (locked by commonmarker and selma through rb-sys-build)
+# emits an opaque rb_data_type_struct on LLVM 22. LLVM 18 still parses Ruby
+# headers and still works with newer bindgen. Build-time only.
+set -euo pipefail
+
+ROOT=/opt/libclang
+LIBCLANG_DIR="${ROOT}/usr/lib/llvm-18/lib"
+LLVM_DIR="${ROOT}/usr/lib/x86_64-linux-gnu"
+
+download() {
+  local url="$1" sha="$2" dest="$3" attempt
+  for attempt in 1 2 3; do
+    if curl -fsSL "$url" -o "$dest" && echo "${sha}  ${dest}" | sha256sum -c -; then
+      return 0
+    fi
+    rm -f "$dest"
+    sleep 5
+  done
+  echo "failed to download ${url}" >&2
+  return 1
+}
+
+dnf install -y binutils curl xz ncurses-compat-libs
+mkdir -p /tmp/libclang-debs "$ROOT"
+
+download \
+  "https://apt.llvm.org/bionic/pool/main/l/llvm-toolchain-18/libllvm18_18.1.8~++20240923115638+3b5b5c1ec4a3-1~exp1~20240923115728.151_amd64.deb" \
+  "62184261997c11aea26649b825e8e096524793919cb01d85c3c31da94d2e18f3" \
+  /tmp/libclang-debs/libllvm.deb
+download \
+  "https://apt.llvm.org/bionic/pool/main/l/llvm-toolchain-18/libclang1-18_18.1.8~++20240923115638+3b5b5c1ec4a3-1~exp1~20240923115728.151_amd64.deb" \
+  "5aac6ccf79846fd618d7d77f22e86337aee5b9025c42607280fed80edfa63fdb" \
+  /tmp/libclang-debs/libclang.deb
+download \
+  "https://apt.llvm.org/bionic/pool/main/l/llvm-toolchain-18/libclang-common-18-dev_18.1.8~++20240923115638+3b5b5c1ec4a3-1~exp1~20240923115728.151_amd64.deb" \
+  "fc94ccfc3ced5e8b0658b36a51ff25ee2b33e5aa30718a0b7354deefb8304158" \
+  /tmp/libclang-debs/libclang-common.deb
+download \
+  "https://archive.ubuntu.com/ubuntu/pool/main/libe/libedit/libedit2_3.1-20170329-1_amd64.deb" \
+  "414cc28beac456b78140b0a07558034c4a2987212b347401dbb6e1d375f11d32" \
+  /tmp/libclang-debs/libedit.deb
+
+for deb in /tmp/libclang-debs/*.deb; do
+  rm -rf /tmp/libclang-unpack
+  mkdir /tmp/libclang-unpack
+  (
+    cd /tmp/libclang-unpack
+    ar -x "$deb"
+    tar -xJf data.tar.xz -C "$ROOT"
+  )
+done
+
+# The packaged libclang in llvm-18/lib is a symlink into the multiarch dir.
+# libclang computes its builtin-header path from the real file location, which
+# then misses clang/18/include. Keep a real copy next to those headers.
+real_libclang="$(readlink -f "${LIBCLANG_DIR}/libclang-18.so.1")"
+rm -f "${LIBCLANG_DIR}/libclang-18.so.1" "${LIBCLANG_DIR}/libclang-18.so.18" "${LIBCLANG_DIR}/libclang.so"
+cp -a "$real_libclang" "${LIBCLANG_DIR}/libclang-18.so.18"
+ln -sfn libclang-18.so.18 "${LIBCLANG_DIR}/libclang-18.so.1"
+ln -sfn libclang-18.so.18 "${LIBCLANG_DIR}/libclang.so"
+find "${ROOT}/usr/lib" -type d -exec chmod a+rx {} +
+find "${ROOT}/usr/lib" -type f -name "*.so*" -exec chmod a+rx {} +
+test -f "${LIBCLANG_DIR}/libclang-18.so.18"
+test -f "${LIBCLANG_DIR}/clang/18/include/stdarg.h"
+# This libclang looks for builtins at /usr/include/clang/18.1.8/include.
+mkdir -p /usr/include/clang/18.1.8
+ln -sfn "${LIBCLANG_DIR}/clang/18/include" /usr/include/clang/18.1.8/include
+test -f /usr/include/clang/18.1.8/include/stdarg.h
+test -e "${LLVM_DIR}/libLLVM-18.so.18.1"
+test -e "${LLVM_DIR}/libedit.so.2"
+
+ldd_out="$(LD_LIBRARY_PATH="${LLVM_DIR}${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}" ldd "${LIBCLANG_DIR}/libclang.so" 2>&1)" || true
+if echo "$ldd_out" | grep -Eq "not found|execution permission"; then
+  echo "$ldd_out" >&2
+  echo "libclang 18 failed to load" >&2
+  exit 1
+fi
+
+rm -rf /tmp/libclang-debs /tmp/libclang-unpack
+dnf clean all

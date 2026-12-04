@@ -1,1 +1,3 @@
-clang-devel
+# Do not add clang or clang-devel. UBI ships LLVM 22, and bindgen 0.69–0.71
+# (locked inside commonmarker and selma) turns rb_data_type_struct opaque.
+# docker/redhat/Dockerfile pins libclang 18 for those source builds.
