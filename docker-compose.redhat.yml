@@ -35,11 +35,11 @@ services:
         NODE_MAJOR_VERSION: "24"
         BUNDLER_VERSION: "2.4.20"
         RUBY_VERSION: "3.4.13"
-        VCS_REF: "03de2e447482dda6537fa149a58644d70cf85bbf"
-        VCS_REF_SHORT: "03de2e44"
+        VCS_REF: "df89ff2557c37bc2cca7aa664af05b6e5a59367b"
+        VCS_REF_SHORT: "df89ff25"
         VCS_REF_DATE: "2026-12-05"
         VERSION: "0.33.0.dev"
-        BUILD_DATE: "2026-12-05T03:56:53+00:00"
+        BUILD_DATE: "2026-12-06T03:36:08+00:00"
     ports:
       - "3001:3000"
     environment:
@@ -60,11 +60,11 @@ services:
         NODE_MAJOR_VERSION: "22"
         BUNDLER_VERSION: "2.4.20"
         RUBY_VERSION: "3.4.13"
-        VCS_REF: "d996ebbeef11f41a16f2093e837783f25556c674"
-        VCS_REF_SHORT: "d996ebbe"
-        VCS_REF_DATE: "2026-12-03"
+        VCS_REF: "20a05713aa075683da5fb9b14022bcf0239b3b2d"
+        VCS_REF_SHORT: "20a05713"
+        VCS_REF_DATE: "2026-12-05"
         VERSION: "0.32.3"
-        BUILD_DATE: "2026-12-05T03:56:54+00:00"
+        BUILD_DATE: "2026-12-06T03:36:10+00:00"
     ports:
       - "3002:3000"
     environment:
@@ -85,11 +85,11 @@ services:
         NODE_MAJOR_VERSION: "22"
         BUNDLER_VERSION: "2.4.20"
         RUBY_VERSION: "3.3.14"
-        VCS_REF: "be4938d94548e263da40c85dd0794090e55f2f6b"
-        VCS_REF_SHORT: "be4938d9"
-        VCS_REF_DATE: "2026-12-04"
+        VCS_REF: "2f5fd5de09d09c391517f0d45e08000911ce1695"
+        VCS_REF_SHORT: "2f5fd5de"
+        VCS_REF_DATE: "2026-12-05"
         VERSION: "0.31.9"
-        BUILD_DATE: "2026-12-05T03:56:55+00:00"
+        BUILD_DATE: "2026-12-06T03:36:11+00:00"
     ports:
       - "3003:3000"
     environment:
@@ -114,7 +114,7 @@ services:
         VCS_REF_SHORT: "07c31c41"
         VCS_REF_DATE: "2026-07-01"
         VERSION: "0.30.9"
-        BUILD_DATE: "2026-12-05T03:56:56+00:00"
+        BUILD_DATE: "2026-12-06T03:36:12+00:00"
     ports:
       - "3004:3000"
     environment:
@@ -139,7 +139,7 @@ services:
         VCS_REF_SHORT: "c8535dac"
         VCS_REF_DATE: "2025-12-09"
         VERSION: "0.29.7"
-        BUILD_DATE: "2026-12-05T03:56:56+00:00"
+        BUILD_DATE: "2026-12-06T03:36:12+00:00"
     ports:
       - "3005:3000"
     environment:
