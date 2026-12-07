@@ -22,7 +22,12 @@ download() {
   return 1
 }
 
-dnf install -y binutils curl xz ncurses-compat-libs
+# UBI 9 ships curl-minimal, which conflicts with the curl package.
+# The base image already provides a curl binary. Install one only when it is missing.
+if ! command -v curl >/dev/null 2>&1; then
+  dnf install -y curl-minimal || dnf install -y curl
+fi
+dnf install -y binutils xz ncurses-compat-libs
 mkdir -p /tmp/libclang-debs "$ROOT"
 
 download \
@@ -41,6 +46,11 @@ download \
   "https://archive.ubuntu.com/ubuntu/pool/main/libe/libedit/libedit2_3.1-20170329-1_amd64.deb" \
   "414cc28beac456b78140b0a07558034c4a2987212b347401dbb6e1d375f11d32" \
   /tmp/libclang-debs/libedit.deb
+# Ubuntu 18.04 libclang needs libffi.so.6. UBI 9 only ships libffi.so.8.
+download \
+  "https://archive.ubuntu.com/ubuntu/pool/main/libf/libffi/libffi6_3.2.1-8_amd64.deb" \
+  "fa26945b0aadfc72ec623c68be9cc59235a7fe42e2388f7015fd131f4fb06dc9" \
+  /tmp/libclang-debs/libffi6.deb
 
 for deb in /tmp/libclang-debs/*.deb; do
   rm -rf /tmp/libclang-unpack
@@ -70,6 +80,7 @@ ln -sfn "${LIBCLANG_DIR}/clang/18/include" /usr/include/clang/18.1.8/include
 test -f /usr/include/clang/18.1.8/include/stdarg.h
 test -e "${LLVM_DIR}/libLLVM-18.so.18.1"
 test -e "${LLVM_DIR}/libedit.so.2"
+test -e "${LLVM_DIR}/libffi.so.6"
 
 ldd_out="$(LD_LIBRARY_PATH="${LLVM_DIR}${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}" ldd "${LIBCLANG_DIR}/libclang.so" 2>&1)" || true
 if echo "$ldd_out" | grep -Eq "not found|execution permission"; then

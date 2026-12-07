@@ -43,7 +43,7 @@ Shared OS packages stay in the Dockerfiles. Version-only native packages belong 
 
 Baseline Red Hat packages in the Dockerfile include `pkg-config`, `which`, and `file` for gem native extensions.
 
-Do not list `clang` or `clang-devel` in `redhat.txt`. UBI's clang package is LLVM 22. `commonmarker` and `selma` compile with bindgen 0.69–0.71, which emits an opaque `rb_data_type_struct` on that libclang, so the UBI 8 source build fails. The Red Hat generator stage runs `install-libclang`, which pins libclang 18 (glibc 2.27 build) and checks that it loads. That stage sets `LIBCLANG_PATH=/opt/libclang/usr/lib/llvm-18/lib` and `LD_LIBRARY_PATH=/opt/libclang/usr/lib/x86_64-linux-gnu`. Those values are build-time only. The runtime image does not set them.
+Do not list `clang` or `clang-devel` in `redhat.txt`. UBI's clang package is LLVM 22. `commonmarker` and `selma` compile with bindgen 0.69–0.71, which emits an opaque `rb_data_type_struct` on that libclang, so the UBI 8 source build fails. The Red Hat generator stage runs `install-libclang`, which pins libclang 18 (glibc 2.27 build) and checks that it loads. UBI 9 ships `curl-minimal`, which conflicts with the `curl` package, so the script installs curl only when no curl binary is present. It also unpacks Ubuntu `libffi6`, because that libclang needs `libffi.so.6` and UBI 9 only has `libffi.so.8`. That stage sets `LIBCLANG_PATH=/opt/libclang/usr/lib/llvm-18/lib` and `LD_LIBRARY_PATH=/opt/libclang/usr/lib/x86_64-linux-gnu`. Those values are build-time only. The runtime image does not set them.
 
 ## Test locally
 

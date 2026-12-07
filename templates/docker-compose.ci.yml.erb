@@ -1,0 +1,32 @@
+# NOTICE
+# [`rake docker:docs`] This file is generated from a template
+#   @see ./templates/docker-compose.ci.yml.erb for contributing
+# Same cells as .github/workflows/ci.yml: dev and last, every OS in config/os-matrix.yml.
+<%
+  slots = [
+    ["dev", develop_version],
+    ["last", last_version],
+  ]
+  distros = [
+    ["ubuntu", ubuntu, "ubuntu/Dockerfile"],
+    ["redhat", redhat, "redhat/Dockerfile"],
+  ]
+%>
+services:
+<% distros.each do |distro_name, helper, dockerfile| %>
+<% helper.pinned_tags.each do |tag| %>
+<% slots.each do |slot, version| %>
+  <%= distro_name %>-<%= slot %>-<%= tag.os_name %>:
+    image: decidim:<%= tag.docker_tag(version.decidim_version) %>
+    build:
+      context: ./docker
+      dockerfile: <%= dockerfile %>
+      args:
+        OS_NAME: "<%= tag.os_name %>"
+        OS_VERSION: "<%= tag.os_version %>"
+        OS_MAJOR_VERSION: "<%= tag.os_major_version %>"
+        <%= version.docker_args.map { |k, v| "#{k}: \"#{v}\"" }.join("\n        ") %>
+
+<% end %>
+<% end %>
+<% end %>

@@ -11,7 +11,7 @@ same variables for all the templates:
 - `ubuntu`: A helper to get ubuntu base images in different versions (latest 3)
 - `redhat`: A helper to get redhat base images in different versions (lastest 2)
 
-Compose files (`docker-compose.yml`, `docker-compose.redhat.yml`) are generated from these templates so build args (`VCS_REF`, `DECIDIM_VERSION`, …) stay current.
+Compose files (`docker-compose.yml`, `docker-compose.redhat.yml`, `docker-compose.ci.yml`) are generated from these templates so build args (`VCS_REF`, `DECIDIM_VERSION`, …) stay current. `docker-compose.ci.yml` is the dev and last matrix for every pinned OS.
 
 As `last_version` receives features requests, and `prev_version` receives only bugs and security fixes, 
 it is adviced to promote the use of the `prev_version` when new users comes in. `legacy` versions are for last stable, that is most probably unsupported Decidim's side.

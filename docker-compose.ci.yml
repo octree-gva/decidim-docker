@@ -1,0 +1,118 @@
+# NOTICE
+# [`rake docker:docs`] This file is generated from a template
+#   @see ./templates/docker-compose.ci.yml.erb for contributing
+# Same cells as .github/workflows/ci.yml: dev and last, every OS in config/os-matrix.yml.
+# Build one service at a time. Eight images at once will fill the disk.
+
+x-dev-args: &dev-args
+  DECIDIM_VERSION: "0.33.0.dev"
+  DECIDIM_BRANCH: "develop"
+  NODE_MAJOR_VERSION: "24"
+  BUNDLER_VERSION: "2.4.20"
+  RUBY_VERSION: "3.4.13"
+  VCS_REF: "df89ff2557c37bc2cca7aa664af05b6e5a59367b"
+  VCS_REF_SHORT: "df89ff25"
+  VCS_REF_DATE: "2026-12-05"
+  VERSION: "0.33.0.dev"
+  BUILD_DATE: "2026-12-06T03:36:12+00:00"
+
+x-last-args: &last-args
+  DECIDIM_VERSION: "0.32.3"
+  DECIDIM_BRANCH: "release/0.32-stable"
+  NODE_MAJOR_VERSION: "22"
+  BUNDLER_VERSION: "2.4.20"
+  RUBY_VERSION: "3.4.13"
+  VCS_REF: "20a05713aa075683da5fb9b14022bcf0239b3b2d"
+  VCS_REF_SHORT: "20a05713"
+  VCS_REF_DATE: "2026-12-05"
+  VERSION: "0.32.3"
+  BUILD_DATE: "2026-12-06T03:36:12+00:00"
+
+services:
+  ubuntu-dev-noble:
+    image: decidim:noble-0.33.0.dev
+    build:
+      context: ./docker
+      dockerfile: ubuntu/Dockerfile
+      args:
+        <<: *dev-args
+        OS_NAME: "noble"
+        OS_VERSION: "24.04"
+        OS_MAJOR_VERSION: "24"
+
+  ubuntu-dev-resolute:
+    image: decidim:resolute-0.33.0.dev
+    build:
+      context: ./docker
+      dockerfile: ubuntu/Dockerfile
+      args:
+        <<: *dev-args
+        OS_NAME: "resolute"
+        OS_VERSION: "26.04"
+        OS_MAJOR_VERSION: "26"
+
+  ubuntu-last-noble:
+    image: decidim:noble-0.32.3
+    build:
+      context: ./docker
+      dockerfile: ubuntu/Dockerfile
+      args:
+        <<: *last-args
+        OS_NAME: "noble"
+        OS_VERSION: "24.04"
+        OS_MAJOR_VERSION: "24"
+
+  ubuntu-last-resolute:
+    image: decidim:resolute-0.32.3
+    build:
+      context: ./docker
+      dockerfile: ubuntu/Dockerfile
+      args:
+        <<: *last-args
+        OS_NAME: "resolute"
+        OS_VERSION: "26.04"
+        OS_MAJOR_VERSION: "26"
+
+  redhat-dev-ubi9:
+    image: decidim:ubi9-0.33.0.dev
+    build:
+      context: ./docker
+      dockerfile: redhat/Dockerfile
+      args:
+        <<: *dev-args
+        OS_NAME: "ubi9"
+        OS_VERSION: "9.9"
+        OS_MAJOR_VERSION: "9"
+
+  redhat-dev-ubi8:
+    image: decidim:ubi8-0.33.0.dev
+    build:
+      context: ./docker
+      dockerfile: redhat/Dockerfile
+      args:
+        <<: *dev-args
+        OS_NAME: "ubi8"
+        OS_VERSION: "8.10"
+        OS_MAJOR_VERSION: "8"
+
+  redhat-last-ubi9:
+    image: decidim:ubi9-0.32.3
+    build:
+      context: ./docker
+      dockerfile: redhat/Dockerfile
+      args:
+        <<: *last-args
+        OS_NAME: "ubi9"
+        OS_VERSION: "9.9"
+        OS_MAJOR_VERSION: "9"
+
+  redhat-last-ubi8:
+    image: decidim:ubi8-0.32.3
+    build:
+      context: ./docker
+      dockerfile: redhat/Dockerfile
+      args:
+        <<: *last-args
+        OS_NAME: "ubi8"
+        OS_VERSION: "8.10"
+        OS_MAJOR_VERSION: "8"

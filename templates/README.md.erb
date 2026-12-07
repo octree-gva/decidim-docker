@@ -193,6 +193,7 @@ This repository automates publishing Decidim versions as Docker containers and g
 
 * `bundle exec rake docker:build:ubuntu[version]`: Builds Ubuntu based images for a given Decidim version (`dev`, `last`, `prev`, `legacy`, or `old`).
 * `bundle exec rake docker:build:redhat[version]`: Builds Redhat based images for a given Decidim version (`dev`, `last`, `prev`, `legacy`, or `old`).
+* `docker compose -f docker-compose.ci.yml build`: Builds the CI matrix locally (dev and last, every Ubuntu and Red Hat pin). Build one service at a time.
 
 **Documentation Generation**
 
@@ -207,7 +208,7 @@ This repository automates publishing Decidim versions as Docker containers and g
 * `docker/`: Docker context files, old aditional scripts like cron and entrypoints
 * `docker/{ubuntu,redhat}/Dockerfile`: Dockerfile for each distribution
 * `lib/`: Contains core classes and modules for version management and Docker image creation.
-* `templates/`: Holds ERB templates for documentation (`README`, `5min-tutorial`, `quickstart.yml`) and local compose files (`docker-compose.yml`, `docker-compose.redhat.yml`).
+* `templates/`: Holds ERB templates for documentation (`README`, `5min-tutorial`, `quickstart.yml`) and local compose files (`docker-compose.yml`, `docker-compose.redhat.yml`, `docker-compose.ci.yml`).
 * `Rakefile`: Define the rake tasks of this repo.
 
 ## License
