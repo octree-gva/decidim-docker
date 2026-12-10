@@ -21,11 +21,11 @@ services:
         NODE_MAJOR_VERSION: "24"
         BUNDLER_VERSION: "2.4.20"
         RUBY_VERSION: "3.4.13"
-        VCS_REF: "ef6cb1d644c23dbaba879547e2d87d63e1e67249"
-        VCS_REF_SHORT: "ef6cb1d6"
-        VCS_REF_DATE: "2026-12-08"
+        VCS_REF: "a1ac2e745267145fd2c990a72a2aa9a495534a89"
+        VCS_REF_SHORT: "a1ac2e74"
+        VCS_REF_DATE: "2026-12-10"
         VERSION: "0.33.0.dev"
-        BUILD_DATE: "2026-12-09T07:17:15+00:00"
+        BUILD_DATE: "2026-12-10T10:55:47+00:00"
 
 
   ubuntu-last-noble:
@@ -42,11 +42,11 @@ services:
         NODE_MAJOR_VERSION: "22"
         BUNDLER_VERSION: "2.4.20"
         RUBY_VERSION: "3.4.13"
-        VCS_REF: "d4a66b4c5bcaf8f0ec46a5ac559f98038fd5c0fa"
-        VCS_REF_SHORT: "d4a66b4c"
-        VCS_REF_DATE: "2026-12-07"
+        VCS_REF: "dd90efd9bf5214a0b0aeb500b6341120877bf7db"
+        VCS_REF_SHORT: "dd90efd9"
+        VCS_REF_DATE: "2026-12-10"
         VERSION: "0.32.3"
-        BUILD_DATE: "2026-12-09T07:17:15+00:00"
+        BUILD_DATE: "2026-12-10T10:55:47+00:00"
 
 
 
@@ -65,11 +65,11 @@ services:
         NODE_MAJOR_VERSION: "24"
         BUNDLER_VERSION: "2.4.20"
         RUBY_VERSION: "3.4.13"
-        VCS_REF: "ef6cb1d644c23dbaba879547e2d87d63e1e67249"
-        VCS_REF_SHORT: "ef6cb1d6"
-        VCS_REF_DATE: "2026-12-08"
+        VCS_REF: "a1ac2e745267145fd2c990a72a2aa9a495534a89"
+        VCS_REF_SHORT: "a1ac2e74"
+        VCS_REF_DATE: "2026-12-10"
         VERSION: "0.33.0.dev"
-        BUILD_DATE: "2026-12-09T07:17:15+00:00"
+        BUILD_DATE: "2026-12-10T10:55:47+00:00"
 
 
   ubuntu-last-resolute:
@@ -86,11 +86,11 @@ services:
         NODE_MAJOR_VERSION: "22"
         BUNDLER_VERSION: "2.4.20"
         RUBY_VERSION: "3.4.13"
-        VCS_REF: "d4a66b4c5bcaf8f0ec46a5ac559f98038fd5c0fa"
-        VCS_REF_SHORT: "d4a66b4c"
-        VCS_REF_DATE: "2026-12-07"
+        VCS_REF: "dd90efd9bf5214a0b0aeb500b6341120877bf7db"
+        VCS_REF_SHORT: "dd90efd9"
+        VCS_REF_DATE: "2026-12-10"
         VERSION: "0.32.3"
-        BUILD_DATE: "2026-12-09T07:17:15+00:00"
+        BUILD_DATE: "2026-12-10T10:55:47+00:00"
 
 
 
@@ -111,11 +111,11 @@ services:
         NODE_MAJOR_VERSION: "24"
         BUNDLER_VERSION: "2.4.20"
         RUBY_VERSION: "3.4.13"
-        VCS_REF: "ef6cb1d644c23dbaba879547e2d87d63e1e67249"
-        VCS_REF_SHORT: "ef6cb1d6"
-        VCS_REF_DATE: "2026-12-08"
+        VCS_REF: "a1ac2e745267145fd2c990a72a2aa9a495534a89"
+        VCS_REF_SHORT: "a1ac2e74"
+        VCS_REF_DATE: "2026-12-10"
         VERSION: "0.33.0.dev"
-        BUILD_DATE: "2026-12-09T07:17:15+00:00"
+        BUILD_DATE: "2026-12-10T10:55:47+00:00"
 
 
   redhat-last-ubi9:
@@ -132,11 +132,11 @@ services:
         NODE_MAJOR_VERSION: "22"
         BUNDLER_VERSION: "2.4.20"
         RUBY_VERSION: "3.4.13"
-        VCS_REF: "d4a66b4c5bcaf8f0ec46a5ac559f98038fd5c0fa"
-        VCS_REF_SHORT: "d4a66b4c"
-        VCS_REF_DATE: "2026-12-07"
+        VCS_REF: "dd90efd9bf5214a0b0aeb500b6341120877bf7db"
+        VCS_REF_SHORT: "dd90efd9"
+        VCS_REF_DATE: "2026-12-10"
         VERSION: "0.32.3"
-        BUILD_DATE: "2026-12-09T07:17:15+00:00"
+        BUILD_DATE: "2026-12-10T10:55:47+00:00"
 
 
 
@@ -155,11 +155,11 @@ services:
         NODE_MAJOR_VERSION: "24"
         BUNDLER_VERSION: "2.4.20"
         RUBY_VERSION: "3.4.13"
-        VCS_REF: "ef6cb1d644c23dbaba879547e2d87d63e1e67249"
-        VCS_REF_SHORT: "ef6cb1d6"
-        VCS_REF_DATE: "2026-12-08"
+        VCS_REF: "a1ac2e745267145fd2c990a72a2aa9a495534a89"
+        VCS_REF_SHORT: "a1ac2e74"
+        VCS_REF_DATE: "2026-12-10"
         VERSION: "0.33.0.dev"
-        BUILD_DATE: "2026-12-09T07:17:15+00:00"
+        BUILD_DATE: "2026-12-10T10:55:47+00:00"
 
 
   redhat-last-ubi8:
@@ -176,11 +176,11 @@ services:
         NODE_MAJOR_VERSION: "22"
         BUNDLER_VERSION: "2.4.20"
         RUBY_VERSION: "3.4.13"
-        VCS_REF: "d4a66b4c5bcaf8f0ec46a5ac559f98038fd5c0fa"
-        VCS_REF_SHORT: "d4a66b4c"
-        VCS_REF_DATE: "2026-12-07"
+        VCS_REF: "dd90efd9bf5214a0b0aeb500b6341120877bf7db"
+        VCS_REF_SHORT: "dd90efd9"
+        VCS_REF_DATE: "2026-12-10"
         VERSION: "0.32.3"
-        BUILD_DATE: "2026-12-09T07:17:15+00:00"
+        BUILD_DATE: "2026-12-10T10:55:47+00:00"
 
 
 
