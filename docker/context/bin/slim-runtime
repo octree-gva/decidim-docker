@@ -29,6 +29,12 @@ scan() {
 
 ruby=$(find /home/decidim/.rbenv/versions -type f -path '*/bin/ruby' | head -1)
 scan "$ruby"
+# Ruby stdlib extensions (fiddle→libffi, psych→libyaml, readline→libreadline, …)
+# are dlopen'd on demand and not reachable via the ruby binary alone. Scan them
+# so a dependency-resolving purge does not strip their runtime libraries.
+find /home/decidim/.rbenv/versions -name '*.so' -type f 2>/dev/null | while read -r lib; do
+  scan "$lib"
+done
 find /usr/local -name 'libvips.so*' \( -type f -o -type l \) 2>/dev/null | while read -r lib; do
   scan "$lib"
 done
@@ -92,12 +98,17 @@ postgresql
 jemalloc
 shared-mime-info
 EOF
+  # Build-only packages. Removed with dependency resolution (no --noautoremove)
+  # so their now-orphaned dependencies are cleaned too — the Red Hat mirror of
+  # the dpkg purge above. The runtime set is marked install above and survives
+  # the autoremove that follows.
   for pkg in gcc gcc-c++ make rust cargo python3-pip python3-setuptools \
     vim git nodejs npm meson ninja-build pkgconf-pkg-config pkgconfig wget gnupg2 lsof ripgrep \
     giflib libcgif; do
-    rpm -q "$pkg" >/dev/null 2>&1 && dnf remove -y --noautoremove "$pkg" || true
+    rpm -q "$pkg" >/dev/null 2>&1 && dnf remove -y "$pkg" || true
   done
-  dnf remove -y --noautoremove '*-devel' || true
+  dnf remove -y '*-devel' || true
+  dnf autoremove -y || true
   dnf clean all
   dnf -q check
 fi

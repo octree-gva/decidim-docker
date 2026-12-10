@@ -35,7 +35,7 @@ RUN dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-${O
   && /usr/bin/crb enable \
   && dnf config-manager --set-disabled epel-cisco-openh264 || true
 
-RUN dnf install -y --setopt=skip_if_unavailable=True \
+RUN dnf install -y --setopt=skip_if_unavailable=True --setopt=install_weak_deps=False --setopt=tsflags=nodocs \
     gcc \
     gcc-c++ \
     make \
@@ -73,9 +73,9 @@ RUN dnf install -y --setopt=skip_if_unavailable=True \
     ninja-build \
     xz \
   && if [ "${OS_MAJOR_VERSION}" = "8" ]; then \
-        dnf install -y libpq libpq-devel; \
+        dnf install -y --setopt=install_weak_deps=False --setopt=tsflags=nodocs libpq libpq-devel; \
      else \
-        dnf install -y postgresql postgresql-devel; \
+        dnf install -y --setopt=install_weak_deps=False --setopt=tsflags=nodocs postgresql postgresql-devel; \
      fi \
   && EXTRA_PKGS="$(apply-version-deps list redhat)" \
   && if [ -n "$EXTRA_PKGS" ]; then dnf install -y $EXTRA_PKGS; fi \
