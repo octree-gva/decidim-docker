@@ -35,11 +35,11 @@ services:
         NODE_MAJOR_VERSION: "24"
         BUNDLER_VERSION: "2.4.20"
         RUBY_VERSION: "3.4.13"
-        VCS_REF: "a1ac2e745267145fd2c990a72a2aa9a495534a89"
-        VCS_REF_SHORT: "a1ac2e74"
-        VCS_REF_DATE: "2026-12-10"
+        VCS_REF: "897d091fe3a126eb03b79734cec9ff83a65d575c"
+        VCS_REF_SHORT: "897d091f"
+        VCS_REF_DATE: "2026-12-11"
         VERSION: "0.33.0.dev"
-        BUILD_DATE: "2026-12-10T10:55:47+00:00"
+        BUILD_DATE: "2026-12-11T11:51:30+00:00"
     ports:
       - "3001:3000"
     environment:
@@ -60,11 +60,11 @@ services:
         NODE_MAJOR_VERSION: "22"
         BUNDLER_VERSION: "2.4.20"
         RUBY_VERSION: "3.4.13"
-        VCS_REF: "dd90efd9bf5214a0b0aeb500b6341120877bf7db"
-        VCS_REF_SHORT: "dd90efd9"
-        VCS_REF_DATE: "2026-12-10"
+        VCS_REF: "e747b85d45bc0a8314da371809d044463ba658d8"
+        VCS_REF_SHORT: "e747b85d"
+        VCS_REF_DATE: "2026-12-11"
         VERSION: "0.32.3"
-        BUILD_DATE: "2026-12-10T10:55:47+00:00"
+        BUILD_DATE: "2026-12-11T11:51:30+00:00"
     ports:
       - "3002:3000"
     environment:
@@ -85,11 +85,11 @@ services:
         NODE_MAJOR_VERSION: "22"
         BUNDLER_VERSION: "2.4.20"
         RUBY_VERSION: "3.3.14"
-        VCS_REF: "4403a61aab380c0aca65c6d007b056b1f446b2b9"
-        VCS_REF_SHORT: "4403a61a"
-        VCS_REF_DATE: "2026-12-09"
+        VCS_REF: "4abd24801746edae46efc38168b3740e051ebfdb"
+        VCS_REF_SHORT: "4abd2480"
+        VCS_REF_DATE: "2026-12-11"
         VERSION: "0.31.9"
-        BUILD_DATE: "2026-12-10T10:55:48+00:00"
+        BUILD_DATE: "2026-12-11T11:51:31+00:00"
     ports:
       - "3003:3000"
     environment:
@@ -114,7 +114,7 @@ services:
         VCS_REF_SHORT: "07c31c41"
         VCS_REF_DATE: "2026-07-01"
         VERSION: "0.30.9"
-        BUILD_DATE: "2026-12-10T10:55:50+00:00"
+        BUILD_DATE: "2026-12-11T11:51:32+00:00"
     ports:
       - "3004:3000"
     environment:
@@ -139,7 +139,7 @@ services:
         VCS_REF_SHORT: "c8535dac"
         VCS_REF_DATE: "2025-12-09"
         VERSION: "0.29.7"
-        BUILD_DATE: "2026-12-10T10:55:50+00:00"
+        BUILD_DATE: "2026-12-11T11:51:33+00:00"
     ports:
       - "3005:3000"
     environment:
