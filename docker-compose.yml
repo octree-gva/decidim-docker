@@ -35,11 +35,11 @@ services:
         NODE_MAJOR_VERSION: "24"
         BUNDLER_VERSION: "2.4.20"
         RUBY_VERSION: "3.4.13"
-        VCS_REF: "8c70d7e43ed4550bef8715c6d237da429b2a9eac"
-        VCS_REF_SHORT: "8c70d7e4"
-        VCS_REF_DATE: "2026-12-18"
+        VCS_REF: "bfe73e1206e0a047a83316b69c4ab6b59ebe1a0b"
+        VCS_REF_SHORT: "bfe73e12"
+        VCS_REF_DATE: "2026-12-21"
         VERSION: "0.33.0.dev"
-        BUILD_DATE: "2026-12-21T01:40:45+00:00"
+        BUILD_DATE: "2026-12-22T03:37:01+00:00"
     ports:
       - "3001:3000"
     environment:
@@ -64,7 +64,7 @@ services:
         VCS_REF_SHORT: "2eb7b941"
         VCS_REF_DATE: "2026-12-18"
         VERSION: "0.32.3"
-        BUILD_DATE: "2026-12-21T01:40:45+00:00"
+        BUILD_DATE: "2026-12-22T03:37:01+00:00"
     ports:
       - "3002:3000"
     environment:
@@ -85,11 +85,11 @@ services:
         NODE_MAJOR_VERSION: "22"
         BUNDLER_VERSION: "2.4.20"
         RUBY_VERSION: "3.3.14"
-        VCS_REF: "f8a637d2cac02a2d778ae4eb3e2e179faa26494b"
-        VCS_REF_SHORT: "f8a637d2"
-        VCS_REF_DATE: "2026-12-18"
+        VCS_REF: "95e9c762279475057df03e3f23c2a5ba9d756cdc"
+        VCS_REF_SHORT: "95e9c762"
+        VCS_REF_DATE: "2026-12-21"
         VERSION: "0.31.9"
-        BUILD_DATE: "2026-12-21T01:40:45+00:00"
+        BUILD_DATE: "2026-12-22T03:37:01+00:00"
     ports:
       - "3003:3000"
     environment:
@@ -114,7 +114,7 @@ services:
         VCS_REF_SHORT: "07c31c41"
         VCS_REF_DATE: "2026-07-01"
         VERSION: "0.30.9"
-        BUILD_DATE: "2026-12-21T01:40:45+00:00"
+        BUILD_DATE: "2026-12-22T03:37:01+00:00"
     ports:
       - "3004:3000"
     environment:
@@ -139,7 +139,7 @@ services:
         VCS_REF_SHORT: "c8535dac"
         VCS_REF_DATE: "2025-12-09"
         VERSION: "0.29.7"
-        BUILD_DATE: "2026-12-21T01:40:45+00:00"
+        BUILD_DATE: "2026-12-22T03:37:01+00:00"
     ports:
       - "3005:3000"
     environment:
