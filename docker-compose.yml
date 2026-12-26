@@ -39,7 +39,7 @@ services:
         VCS_REF_SHORT: "99bfaa82"
         VCS_REF_DATE: "2026-12-24"
         VERSION: "0.33.0.dev"
-        BUILD_DATE: "2026-12-25T02:50:44+00:00"
+        BUILD_DATE: "2026-12-26T02:41:32+00:00"
     ports:
       - "3001:3000"
     environment:
@@ -64,7 +64,7 @@ services:
         VCS_REF_SHORT: "62365734"
         VCS_REF_DATE: "2026-12-22"
         VERSION: "0.32.3"
-        BUILD_DATE: "2026-12-25T02:50:44+00:00"
+        BUILD_DATE: "2026-12-26T02:41:32+00:00"
     ports:
       - "3002:3000"
     environment:
@@ -89,7 +89,7 @@ services:
         VCS_REF_SHORT: "25d5fadd"
         VCS_REF_DATE: "2026-12-22"
         VERSION: "0.31.9"
-        BUILD_DATE: "2026-12-25T02:50:44+00:00"
+        BUILD_DATE: "2026-12-26T02:41:32+00:00"
     ports:
       - "3003:3000"
     environment:
@@ -114,7 +114,7 @@ services:
         VCS_REF_SHORT: "07c31c41"
         VCS_REF_DATE: "2026-07-01"
         VERSION: "0.30.9"
-        BUILD_DATE: "2026-12-25T02:50:44+00:00"
+        BUILD_DATE: "2026-12-26T02:41:32+00:00"
     ports:
       - "3004:3000"
     environment:
@@ -139,7 +139,7 @@ services:
         VCS_REF_SHORT: "c8535dac"
         VCS_REF_DATE: "2025-12-09"
         VERSION: "0.29.7"
-        BUILD_DATE: "2026-12-25T02:50:44+00:00"
+        BUILD_DATE: "2026-12-26T02:41:32+00:00"
     ports:
       - "3005:3000"
     environment:
